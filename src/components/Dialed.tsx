@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Sparkles, X, ArrowDownWideNarrow, Swords, PenLine, Compass, ArrowDown, List, Map as MapIcon, LocateFixed } from "lucide-react";
+import { Coffee, Croissant, CakeSlice, Cookie, Donut, Sparkles, X, ArrowDownWideNarrow, Swords, PenLine, Compass, ArrowDown, List, Map as MapIcon, LocateFixed } from "lucide-react";
 import dynamic from "next/dynamic";
 import { toast } from "sonner";
 import confetti from "canvas-confetti";
@@ -14,7 +14,7 @@ import { CafeCard } from "./CafeCard";
 import { Drawer } from "./Drawer";
 import { LogForm, randomHandle, type LogPayload } from "./LogForm";
 import { Notes } from "./Notes";
-import { WarmAurora, Shiny } from "./fx";
+import { WarmAurora, Shiny, WordLoop } from "./fx";
 import { AddSpot, HOODS, type NewSpot } from "./AddSpot";
 import { MyList, loadMine, saveMine, rankMine, EMPTY_MINE, type Mine } from "./MyList";
 
@@ -456,6 +456,7 @@ export default function Dialed() {
         {/* HERO */}
         <section className="relative isolate flex flex-col items-center pb-6 pt-5 text-center sm:pt-7">
           <WarmAurora />
+          <WordLoop icons={[<Coffee key="a" size={56} />, <Croissant key="b" size={56} />, <CakeSlice key="c" size={56} />, <Cookie key="d" size={56} />, <Donut key="e" size={56} />]} />
           <div className="flex flex-col items-center">
             <div className="inline-flex items-center gap-2 rounded-full border border-matcha/25 bg-paper/70 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-matcha backdrop-blur">
               <span className="live-dot h-1.5 w-1.5 rounded-full bg-matcha" />

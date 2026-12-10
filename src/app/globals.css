@@ -237,3 +237,18 @@ input[type="range"].dial:focus-visible { outline: 3px solid var(--c-matcha); out
 [data-sonner-toast][data-type="success"] [data-icon] { color: var(--c-matcha); }
 [data-sonner-toast][data-type="error"] { background: #FFE3F2 !important; }
 [data-sonner-toast][data-type="error"] [data-icon] { color: var(--c-terra-dark); }
+
+/* ---------- word loop behind hero ---------- */
+.loop-row { animation: marquee 90s linear infinite; opacity: 0.11; }
+.loop-rev { animation-direction: reverse; }
+.loop-word {
+  font-family: var(--font-display), serif;
+  font-weight: 800;
+  font-size: clamp(44px, 9vw, 110px);
+  line-height: 1;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--c-terra);
+}
+.loop-rev .loop-word { -webkit-text-stroke-color: var(--c-matcha); }
+@media (prefers-reduced-motion: reduce) { .loop-row { animation: none !important; } }

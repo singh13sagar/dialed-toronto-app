@@ -93,3 +93,31 @@ export function ClickSpark({ children, color = "#FF48B0", className = "" }: { ch
     </div>
   );
 }
+
+const LOOP_WORDS = ["POUR-OVER", "CORTADO", "CROISSANT", "FLAT WHITE", "CARDAMOM BUN", "V60", "MATCHA", "MORNING BUN", "ESPRESSO", "SOURDOUGH", "GESHA", "CANELÉ"];
+
+/** Looping rows of oversized outlined words + bakery icons behind the hero (React Bits TextLoop-style). */
+export function WordLoop({ icons }: { icons: React.ReactNode[] }) {
+  const rows = [0, 1, 2, 3];
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-y-0 left-1/2 -z-10 w-screen -translate-x-1/2 overflow-hidden">
+      <div className="flex h-full flex-col justify-around py-4">
+        {rows.map((r) => {
+          const words = LOOP_WORDS.slice(r * 3).concat(LOOP_WORDS.slice(0, r * 3));
+          const items = words.map((w, i) => (
+            <span key={w + i} className="flex items-center gap-6 pr-6">
+              <span className="loop-word">{w}</span>
+              <span className={r % 2 ? "text-matcha" : "text-terra"}>{icons[(i + r) % icons.length]}</span>
+            </span>
+          ));
+          return (
+            <div key={r} className={`loop-row flex w-max ${r % 2 ? "loop-rev" : ""}`} style={{ animationDuration: `${80 + r * 15}s` }}>
+              {items}
+              {items}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
