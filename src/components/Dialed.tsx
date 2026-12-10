@@ -313,7 +313,7 @@ export default function Dialed() {
     setView("list");
     setHighlight(lastWin);
     setTimeout(() => document.getElementById(`cafe-${lastWin}`)?.scrollIntoView({ behavior: "smooth", block: "center" }), 80);
-    setTimeout(() => setHighlight(null), 3200);
+    setTimeout(() => setHighlight(null), 5000);
   };
 
   const openLog = (cafeId?: string) => {
@@ -454,14 +454,14 @@ export default function Dialed() {
 
       <main className="mx-auto max-w-6xl px-4 sm:px-6">
         {/* HERO */}
-        <section className="relative isolate flex flex-col items-center py-10 text-center lg:py-14">
+        <section className="relative isolate flex flex-col items-center pb-6 pt-5 text-center sm:pt-7">
           <WarmAurora />
           <div className="flex flex-col items-center">
             <div className="inline-flex items-center gap-2 rounded-full border border-matcha/25 bg-paper/70 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-matcha backdrop-blur">
               <span className="live-dot h-1.5 w-1.5 rounded-full bg-matcha" />
               {online} tasting live · {totalCups} cups logged
             </div>
-            <h1 className="mt-4 max-w-4xl riso-text font-display text-[38px] font-bold leading-[1.02] tracking-tight text-ink sm:text-6xl">
+            <h1 className="mt-3 max-w-4xl riso-text font-display text-[clamp(28px,7.6vw,56px)] font-bold leading-[1.02] tracking-tight text-ink">
               {HEADLINE.map((w, i) => (
                 <motion.span
                   key={i}
@@ -482,29 +482,26 @@ export default function Dialed() {
                 <Shiny>We don&apos;t.</Shiny>
               </motion.span>
             </h1>
-            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted sm:text-lg">
+            <p className="mt-2.5 max-w-xl text-sm leading-snug text-muted sm:text-base">
               Toronto&apos;s best specialty coffee, ranked by the people who drink it, on Cup, Vibe and Food.
             </p>
-            <ol className="mt-6 grid w-full max-w-2xl grid-cols-3 gap-2 text-left sm:gap-3">
+            <ol className="mt-3.5 flex w-full max-w-xl items-stretch justify-center gap-2">
               {[
                 { n: "01", icon: <Swords size={16} />, t: "Battle", d: "Pick the better café" },
                 { n: "02", icon: <PenLine size={16} />, t: "Log", d: "Rate your cup in 15s" },
                 { n: "03", icon: <Compass size={16} />, t: "Discover", d: "Find your next spot" },
               ].map((st) => (
-                <li key={st.n} className="rounded-2xl border-2 border-ink bg-paper px-3 py-2.5">
-                  <div className="flex items-center gap-1.5 text-terra">
-                    {st.icon}
-                    <span className="font-mono text-[10px] font-bold text-ink">{st.n}</span>
-                  </div>
-                  <div className="mt-1 font-display text-base font-bold leading-tight text-ink sm:text-lg">{st.t}</div>
-                  <div className="text-[11px] leading-snug text-muted sm:text-xs">{st.d}</div>
+                <li key={st.n} className="flex flex-1 items-center justify-center gap-1.5 rounded-full border-2 border-ink bg-paper px-2 py-1.5">
+                  <span className="text-terra">{st.icon}</span>
+                  <span className="font-display text-sm font-bold text-ink sm:text-base">{st.t}</span>
+                  <span className="hidden text-xs text-muted md:inline">· {st.d}</span>
                 </li>
               ))}
             </ol>
 
           </div>
 
-          <div className="mt-10 w-full max-w-xl text-left">
+          <div className="mt-4 w-full max-w-xl text-left sm:mt-5">
             <Battle pair={pair} onVote={vote} onShuffle={nextPair} />
             <AnimatePresence>
               {lastWin && cafeMap.get(lastWin) && (

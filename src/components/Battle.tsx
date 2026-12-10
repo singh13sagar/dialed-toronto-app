@@ -37,7 +37,7 @@ export function Battle({
   };
 
   return (
-    <Spotlight color="rgba(0, 120, 191, 0.10)" className="overflow-hidden rounded-[28px] border border-hair/80 bg-paper/85 p-5 riso-shadow backdrop-blur-xl sm:p-6">
+    <Spotlight color="rgba(0, 120, 191, 0.10)" className="overflow-hidden rounded-[28px] border border-hair/80 bg-paper/85 p-4 riso-shadow backdrop-blur-xl sm:p-5">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Swords size={16} className="text-terra" />
@@ -55,16 +55,16 @@ export function Battle({
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -6 }}
           transition={{ duration: 0.3 }}
-          className="mt-2 font-display text-2xl leading-snug text-ink"
+          className="mt-1.5 font-display text-xl leading-snug text-ink sm:text-2xl"
         >
           {D.q}
         </motion.p>
       </AnimatePresence>
 
-      <div className="mt-3 flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-ink">
+      <div className="mt-2 flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-widest text-ink">
         <span className="h-px flex-1 bg-hair" /> Tap one to vote <span className="h-px flex-1 bg-hair" />
       </div>
-      <ClickSpark className="mt-3">
+      <ClickSpark className="mt-2.5">
       <div className="relative grid grid-cols-2 gap-3">
         {pair ? (
           <AnimatePresence mode="popLayout" initial={false}>
@@ -89,7 +89,7 @@ export function Battle({
                   whileTap={{ scale: 0.97 }}
                   transition={{ type: "spring", stiffness: 380, damping: 26 }}
                   onClick={() => vote(c, other)}
-                  className={`group relative flex min-h-[150px] flex-col justify-between rounded-2xl border p-4 text-left transition-colors ${
+                  className={`group relative flex min-h-[112px] flex-col justify-between rounded-2xl border p-3 sm:min-h-[128px] sm:p-4 text-left transition-colors ${
                     won ? "border-matcha bg-matcha/5" : "border-hair bg-cream hover:border-terra/60 hover:bg-paper"
                   }`}
                 >
@@ -121,8 +121,8 @@ export function Battle({
           </AnimatePresence>
         ) : (
           <>
-            <div className="h-[150px] animate-pulse rounded-2xl bg-cream" />
-            <div className="h-[150px] animate-pulse rounded-2xl bg-cream" />
+            <div className="h-[112px] animate-pulse rounded-2xl bg-cream" />
+            <div className="h-[112px] animate-pulse rounded-2xl bg-cream" />
           </>
         )}
         <div className="pointer-events-none absolute left-1/2 top-1/2 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-hair bg-paper font-display text-sm italic text-terra shadow">
@@ -130,8 +130,7 @@ export function Battle({
         </div>
       </div>
       </ClickSpark>
-      <p className="mt-3 text-center text-[11px] text-muted">Rankings update live for everyone.</p>
-    </Spotlight>
+          </Spotlight>
   );
 }
 
