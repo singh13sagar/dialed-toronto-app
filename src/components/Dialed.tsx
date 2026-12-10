@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Search, X, ArrowDownWideNarrow, Swords, PenLine, Compass, ArrowDown, List, Map as MapIcon, LocateFixed } from "lucide-react";
+import { Sparkles, X, ArrowDownWideNarrow, Swords, PenLine, Compass, ArrowDown, List, Map as MapIcon, LocateFixed } from "lucide-react";
 import dynamic from "next/dynamic";
 import { toast } from "sonner";
 import confetti from "canvas-confetti";
@@ -525,15 +525,22 @@ export default function Dialed() {
           <div className="mb-4 text-center">
             <div className="font-mono text-[11px] font-bold uppercase tracking-widest text-terra">03 · Discover</div>
             <h2 className="mt-1 riso-text font-display text-3xl font-bold text-ink sm:text-4xl">Find your cup</h2>
+            <span className="mt-2 inline-flex items-center gap-1 rounded-full border border-ink bg-terra px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-ink sm:hidden">
+              <Sparkles size={10} aria-hidden /> <Shiny>AI-powered</Shiny>
+            </span>
           </div>
           <div className="flex items-center gap-2 rounded-full border border-hair bg-paper/80 px-5 py-3.5 backdrop-blur riso-shadow focus-within:border-terra">
-            <Search size={18} className="shrink-0 text-muted" />
+            <Sparkles size={18} className="shrink-0 text-terra" aria-hidden />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Describe your palate + vibe… “natural Ethiopian, quiet, good croissant”"
+              placeholder="Describe your perfect cup… “natural Ethiopian, quiet, good croissant”"
+              aria-label="AI-powered café search"
               className="w-full bg-transparent text-[15px] text-ink outline-none placeholder:text-muted/70"
             />
+            <span className="hidden shrink-0 items-center gap-1 rounded-full border border-ink bg-terra px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-ink sm:inline-flex">
+              <Sparkles size={10} aria-hidden /> <Shiny>AI-powered</Shiny>
+            </span>
             {query && (
               <button onClick={() => setQuery("")} aria-label="Clear" className="rounded-full p-1 text-muted hover:bg-cream hover:text-ink">
                 <X size={16} />
