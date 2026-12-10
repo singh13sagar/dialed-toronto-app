@@ -170,7 +170,54 @@ export default function Dialed() {
     return a && b ? [a, b] : null;
   }, [pairIds, cafeMap]);
 
-  const hits = useMemo(() => searchCafes(cafes, query), [cafes, query]);
+  // Real AI search (Claude Haiku via /api/ai-search). Keyword search shows instantly; AI ranking replaces it when it lands.
+  const [ai, setAi] = useState<{ q: string; results: { id: string; why: string }[] } | null>(null);
+  const aiCache = useRef(new Map<string, { id: string; why: string }[]>());
+  useEffect(() => {
+    const q = query.trim();
+    if (q.length < 3 || !cafes.length) return;
+    const key = q.toLowerCase();
+    const cached = aiCache.current.get(key);
+    if (cached) {
+      setAi({ q, results: cached });
+      return;
+    }
+    const ctrl = new AbortController();
+    const t = setTimeout(async () => {
+      try {
+        const r = await fetch("/api/ai-search", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ query: q, cafes }),
+          signal: AbortSignal.any ? AbortSignal.any([ctrl.signal, AbortSignal.timeout(7000)]) : ctrl.signal,
+        });
+        if (!r.ok) return;
+        const j = (await r.json()) as { results?: { id: string; why: string }[] };
+        if (j.results?.length) {
+          aiCache.current.set(key, j.results);
+          setAi({ q, results: j.results });
+        }
+      } catch {
+        /* silent fallback to keyword search */
+      }
+    }, 650);
+    return () => {
+      clearTimeout(t);
+      ctrl.abort();
+    };
+    // cafes intentionally omitted: realtime score updates shouldn't re-trigger AI calls
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [query, cafes.length]);
+  const hits = useMemo(() => {
+    const kw = searchCafes(cafes, query);
+    if (!kw || !ai || ai.q !== query.trim()) return kw;
+    const byId = new Map(cafes.map((c) => [c.id, c]));
+    const aiHits = ai.results.flatMap((r, i) => {
+      const cafe = byId.get(r.id);
+      return cafe ? [{ cafe, score: 100 - i, reasons: [`✦ AI · ${r.why}`] }] : [];
+    });
+    return aiHits.length ? aiHits : kw;
+  }, [cafes, query, ai]);
   const reasonMap = useMemo(() => new Map((hits ?? []).map((h) => [h.cafe.id, h.reasons])), [hits]);
 
   const eloRank = useMemo(() => {
